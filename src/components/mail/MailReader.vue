@@ -25,7 +25,7 @@ const { t, locale } = useI18n();
 <template>
   <article class="reader" data-testid="mail_reader">
     <header class="reader_header">
-      <h2>{{ mail.subject }}</h2>
+      <h2 class="nas_selectable">{{ mail.subject }}</h2>
       <div class="reader_actions">
         <button
           type="button"
@@ -49,11 +49,11 @@ const { t, locale } = useI18n();
     </header>
     <dl class="reader_meta">
       <dt>{{ t.folders.to }}</dt>
-      <dd>{{ mail.recipients }}</dd>
+      <dd class="nas_selectable">{{ mail.recipients }}</dd>
       <dt>{{ t.folders.date }}</dt>
       <dd>{{ new Date(mail.sentAt).toLocaleString(locale) }}</dd>
     </dl>
-    <p v-if="mail.status === 'failed'" class="reader_failed" role="note">
+    <p v-if="mail.status === 'failed'" class="reader_failed nas_selectable" role="note">
       {{ t.folders.failed }}: {{ mail.error }}
     </p>
     <pre class="reader_body">{{ mail.body }}</pre>

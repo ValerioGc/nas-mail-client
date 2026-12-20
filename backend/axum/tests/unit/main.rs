@@ -198,7 +198,13 @@ async fn the_interface_is_served_but_never_the_api_or_the_launcher_side() {
         ui_dir: directory.clone(),
         ..state(PathBuf::new()).await
     };
-    let answer = |path: &'static str| static_file(State(state.clone()), Uri::from_static(path));
+    let answer = |path: &'static str| {
+        static_file(
+            State(state.clone()),
+            Uri::from_static(path),
+            HeaderMap::new(),
+        )
+    };
     assert_eq!(answer("/").await.status(), StatusCode::OK);
     std::fs::create_dir_all(directory.join("assets")).expect("assets");
     std::fs::write(directory.join("assets/index-abc.js"), "script").expect("asset");

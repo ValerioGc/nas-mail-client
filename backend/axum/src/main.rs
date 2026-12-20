@@ -12,7 +12,7 @@ mod support;
 use aes_gcm::Aes256Gcm;
 use axum::{
     extract::{Path as UrlPath, Query, State},
-    http::{StatusCode, Uri},
+    http::{HeaderMap, StatusCode, Uri},
     response::{IntoResponse, Response},
     routing::{delete, get, post},
     Json, Router,
@@ -336,11 +336,11 @@ fn ui_dir() -> Result<PathBuf, String> {
     }
 }
 
-async fn static_file(State(state): State<AppState>, uri: Uri) -> Response {
+async fn static_file(State(state): State<AppState>, uri: Uri, headers: HeaderMap) -> Response {
     if uri.path().starts_with("/internal") {
         return StatusCode::NOT_FOUND.into_response();
     }
-    nas_app_core::serve_static(&state.ui_dir, uri.path()).await
+    nas_app_core::serve_static(&state.ui_dir, uri.path(), &headers).await
 }
 
 async fn shutdown() {
