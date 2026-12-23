@@ -1,7 +1,7 @@
 //! SQLite database and the AES-GCM key that encrypts the SMTP password.
 
 use aes_gcm::{
-    aead::{Aead, AeadCore, KeyInit, OsRng},
+    aead::{Aead, Generate, Key, KeyInit},
     Aes256Gcm, Nonce,
 };
 use sqlx::{
@@ -50,7 +50,7 @@ pub fn secret_cipher(database_path: &Path) -> Result<Aes256Gcm, io::Error> {
 
     let key = match options.open(&key_path) {
         Ok(mut file) => {
-            let key = Aes256Gcm::generate_key(&mut OsRng);
+            let key = Key::<Aes256Gcm>::generate();
             file.write_all(&key)?;
             file.sync_all()?;
             key.to_vec()
@@ -72,7 +72,7 @@ pub fn secret_cipher(database_path: &Path) -> Result<Aes256Gcm, io::Error> {
 }
 
 pub fn encrypt_secret(secret: &str, cipher: &Aes256Gcm) -> Result<String, String> {
-    let nonce = Aes256Gcm::generate_nonce(&mut OsRng);
+    let nonce = Nonce::generate();
     let ciphertext = cipher
         .encrypt(&nonce, secret.as_bytes())
         .map_err(|_| "Unable to encrypt the SMTP password.".to_owned())?;
