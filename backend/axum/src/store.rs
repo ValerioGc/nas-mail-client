@@ -19,8 +19,7 @@ use std::{
 
 pub static MIGRATOR: Migrator = sqlx::migrate!("./migrations");
 
-/// Resolves the database path from NAS_DB_PATH, then STATE_DIRECTORY, then backend/data in debug
-/// builds.
+/// NAS_DB_PATH, then STATE_DIRECTORY, then backend/data in debug builds.
 pub fn database_path() -> Result<PathBuf, String> {
     if let Some(path) = env::var_os("NAS_DB_PATH").filter(|value| !value.is_empty()) {
         return Ok(PathBuf::from(path));

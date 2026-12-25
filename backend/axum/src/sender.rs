@@ -1,5 +1,5 @@
-//! Mail delivery and SMTP connection checks through msmtp. The temporary account file is private
-//! to the process and removed afterwards.
+//! Mail delivery and SMTP checks through msmtp. The temporary account file is private to the
+//! process and removed afterwards.
 
 use crate::{
     message::Message,
@@ -35,7 +35,6 @@ pub fn available(program: &Path) -> bool {
     })
 }
 
-/// Quotes a msmtp configuration value, escaping quotes and backslashes.
 fn quoted(value: &str) -> String {
     format!("\"{}\"", value.replace('\\', "\\\\").replace('"', "\\\""))
 }
@@ -48,7 +47,6 @@ fn on_off(value: bool) -> &'static str {
     }
 }
 
-/// Builds the msmtp account for the settings.
 pub fn configuration(smtp: &Smtp) -> String {
     let mut text = format!(
         "account nas\nhost {}\nport {}\nfrom {}\ntls {}\ntls_starttls {}\ntls_trust_file system\n",
@@ -88,12 +86,10 @@ async fn write_private(path: &Path, text: &str) -> Result<(), String> {
     .map_err(|error| format!("Unable to write the msmtp account: {error}"))
 }
 
-/// Hands the mail to msmtp and waits for the result.
 pub async fn send(program: &Path, smtp: &Smtp, message: &Message<'_>) -> Result<(), String> {
     execute(program, smtp, Some(message)).await
 }
 
-/// Checks the SMTP and TLS connection without sending a message.
 pub async fn check_connection(program: &Path, smtp: &Smtp) -> Result<(), String> {
     execute(program, smtp, None).await
 }

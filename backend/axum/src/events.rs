@@ -63,7 +63,6 @@ fn mail(category: Category, subject: &str, body: String) -> Option<Composed> {
     })
 }
 
-/// Builds the mail for an event, or None when its notification is off.
 pub fn compose(event: &Event, settings: &Settings) -> Option<Composed> {
     let it = settings.language == Language::It;
     match event.key.as_str() {

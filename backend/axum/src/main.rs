@@ -132,7 +132,6 @@ async fn declare_background(state: &AppState) {
     }
 }
 
-/// Sends a mail with the saved settings and stores it with its outcome.
 async fn send(
     state: &AppState,
     settings: &Settings,
@@ -184,8 +183,8 @@ async fn check_connection(State(state): State<AppState>) -> Result<StatusCode, A
     Ok(StatusCode::NO_CONTENT)
 }
 
-/// Accepts a launcher event and mails it in background. Account codes are sent before answering
-/// because the user is waiting for them.
+/// Mails an event in background. Account codes are sent before answering, since someone is waiting
+/// for them.
 async fn receive_event(
     State(state): State<AppState>,
     Json(event): Json<events::Event>,

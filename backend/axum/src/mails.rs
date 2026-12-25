@@ -53,7 +53,6 @@ pub struct Outgoing<'a> {
     pub at_ms: i64,
 }
 
-/// Stores a mail with the outcome of its delivery.
 pub async fn record(
     db: &SqlitePool,
     mail: &Outgoing<'_>,
@@ -75,7 +74,6 @@ pub async fn record(
     .await
 }
 
-/// Lists the mails of a folder, newest first.
 pub async fn list(db: &SqlitePool, folder: Folder) -> Result<Vec<Mail>, sqlx::Error> {
     let query = match folder {
         Folder::Sent => {
@@ -107,7 +105,6 @@ pub async fn delete(db: &SqlitePool, id: i64) -> Result<bool, sqlx::Error> {
     Ok(done.rows_affected() == 1)
 }
 
-/// Empties the trash and returns the number of deleted mails.
 pub async fn empty_trash(db: &SqlitePool) -> Result<u64, sqlx::Error> {
     Ok(
         sqlx::query("DELETE FROM mails WHERE trashed_at IS NOT NULL")

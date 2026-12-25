@@ -1,5 +1,5 @@
-//! SMTP account and notification settings. The password is stored encrypted and never returned
-//! to the UI, which only learns whether one is set.
+//! SMTP account and notification settings. The password is stored encrypted and never returned to
+//! the UI.
 
 use crate::store::{decrypt_secret, encrypt_secret};
 use aes_gcm::Aes256Gcm;
@@ -23,7 +23,6 @@ pub enum Language {
     En,
 }
 
-/// Minimum level of system updates that triggers a mail.
 #[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "lowercase")]
 pub enum Level {
@@ -118,7 +117,6 @@ fn is_header_safe(value: &str) -> bool {
     !value.chars().any(char::is_control)
 }
 
-/// Accepts only a plain local@domain address.
 pub fn is_address(value: &str) -> bool {
     let Some((local, domain)) = value.split_once('@') else {
         return false;
@@ -171,12 +169,10 @@ impl Settings {
         Ok(())
     }
 
-    /// True when server, sender and at least one recipient are set.
     pub fn configured(&self) -> bool {
         self.can_send() && !self.smtp.recipients.is_empty()
     }
 
-    /// True when at least one notification is enabled.
     pub fn notifies(&self) -> bool {
         self.access.refused
             || self.ui.available
@@ -191,7 +187,6 @@ impl Settings {
         self.configured() && self.notifies()
     }
 
-    /// True when server and sender are set, enough for account codes sent to a given address.
     pub fn can_send(&self) -> bool {
         !self.smtp.host.is_empty() && !self.smtp.from.is_empty()
     }

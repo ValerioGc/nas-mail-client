@@ -72,8 +72,8 @@ pub struct Message<'a> {
 }
 
 impl Message<'_> {
-    /// Renders the mail for msmtp. Line breaks are removed from the subject to prevent header
-    /// injection, and the addresses are already validated by the settings.
+    /// Line breaks are removed from the subject to prevent header injection. The addresses are
+    /// already validated by the settings.
     pub fn render(&self) -> String {
         let subject_line = self.subject.replace(['\r', '\n'], " ");
         let body = self.body.replace("\r\n", "\n").replace('\n', "\r\n");

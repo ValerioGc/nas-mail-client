@@ -1,8 +1,5 @@
-//! Client for the launcher socket NAS_LAUNCHER_SOCKET. The app declares whether it needs to run in
-//! background, so the launcher starts it with the NAS and keeps it running with its window closed.
-//!
-//! One HTTP/1.1 request per connection. Without the socket nothing is sent, and launcher errors
-//! never block a mail.
+//! Client for the launcher socket NAS_LAUNCHER_SOCKET. Without the socket nothing is sent, and
+//! launcher errors never block a mail.
 
 use serde_json::json;
 use std::{path::PathBuf, time::Duration};
@@ -31,7 +28,6 @@ impl Launcher {
         )
     }
 
-    /// Declares whether the app has work to do with its window closed.
     pub async fn background(&self, needed: bool) {
         let Some(socket) = &self.socket else {
             return;
