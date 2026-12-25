@@ -17,7 +17,7 @@ The app also sends the **account codes** the gateway generates: the verification
 
 ## Local start
 
-Requires Node.js 24, npm and Rust/Cargo. msmtp is needed only to really send.
+Requires Node.js 24, pnpm and Rust/Cargo. msmtp is needed only to really send.
 
 ```bash
 pnpm install
