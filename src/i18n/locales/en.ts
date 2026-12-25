@@ -29,20 +29,19 @@ export const en = {
     selectMail: 'No mail selected.',
     moveToTrash: 'Move to trash',
     restore: 'Restore',
-    deleteForever: 'Delete forever',
+    deleteForever: 'Delete permanently',
     emptyTrash: 'Empty trash',
     emptyTrashTitle: 'Empty the trash?',
-    emptyTrashMessage: 'Every mail in the trash will be deleted forever.',
+    emptyTrashMessage: 'All the mails in the trash will be deleted permanently.',
     deleteTitle: 'Delete the mail?',
-    deleteMessage: 'The mail will be deleted forever.',
+    deleteMessage: 'The mail will be deleted permanently.',
     cancel: 'Cancel',
     retry: 'Retry',
     close: 'Close',
   },
   setup: {
     title: 'Set up the Email app',
-    intro:
-      'Outgoing mail server, sender and recipients of the mails sent by the NAS. They can be changed later in the settings.',
+    intro: 'Outgoing mail server, sender and recipients of the mails sent by the NAS.',
     save: 'Save and continue',
   },
   settings: {
@@ -54,7 +53,7 @@ export const en = {
   },
   smtp: {
     msmtpMissing:
-      'Mail sending program not installed. The Email app has to be reinstalled from the Application manager.',
+      'Mail sending service not installed. The Email app has to be reinstalled from the Application manager.',
     host: 'Server',
     port: 'Port',
     security: 'Security',
@@ -76,7 +75,7 @@ export const en = {
   events: {
     intro: 'Mails sent automatically by the NAS to the configured recipients.',
     description: {
-      access: 'A mail for every attempt to sign in to the NAS refused for wrong credentials.',
+      access: 'Mails for every NAS sign-in refused for wrong credentials.',
       ui: 'Mails about the updates of the NAS interface.',
       apps: 'Mails when the automatic check finds new versions of the installed apps.',
       system: 'Mails when updates of the system packages are available.',

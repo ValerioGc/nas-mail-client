@@ -53,7 +53,7 @@ export const it = {
   },
   smtp: {
     msmtpMissing:
-      'Servizio invio posta non installato. È necessario reinstallare l’app Email dal Gestore applicazioni.',
+      'Servizio di invio della posta non installato. È necessario reinstallare l’app Email dal Gestore applicazioni.',
     host: 'Server',
     port: 'Porta',
     security: 'Sicurezza',
@@ -75,7 +75,7 @@ export const it = {
   events: {
     intro: 'Mail inviate automaticamente dal NAS ai destinatari configurati.',
     description: {
-      access: 'Una mail per ogni tentativo di accesso al NAS rifiutato per credenziali errate.',
+      access: 'Mail per ogni accesso al NAS rifiutato per credenziali errate.',
       ui: 'Mail sugli aggiornamenti dell’interfaccia del NAS.',
       apps: 'Mail quando il controllo automatico trova nuove versioni delle app installate.',
       system: 'Mail quando sono disponibili aggiornamenti dei pacchetti di sistema.',
