@@ -2,6 +2,16 @@
 
 All notable changes to nas-mail-client are documented in this file.
 
+## [0.9.5]
+
+### Changed
+
+- Drop the deprecated config loader of vite.
+- Trim the comments.
+- Simplify the texts and messages.
+- Leave Sonar out of the release versions.
+- Align the documents with the current state.
+
 ## [0.9.4]
 
 ### Changed
