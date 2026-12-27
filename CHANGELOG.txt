@@ -2,6 +2,12 @@
 
 All notable changes to nas-mail-client are documented in this file.
 
+## [0.9.6]
+
+### Changed
+
+- Update @valeriogc/nas-base-app to version 0.9.7 and improve localization texts.
+
 ## [0.9.5]
 
 ### Changed
