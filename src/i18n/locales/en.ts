@@ -40,8 +40,8 @@ export const en = {
     close: 'Close',
   },
   setup: {
-    title: 'Set up the Email app',
-    intro: 'Outgoing mail server, sender and recipients of the mails sent by the NAS.',
+    title: 'NAS mail service',
+    intro: 'Complete the configuration to send and receive the mails of the NAS.',
     save: 'Save and continue',
   },
   settings: {

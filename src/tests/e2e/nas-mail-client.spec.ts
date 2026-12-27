@@ -34,7 +34,7 @@ test('is its first configuration until it can send, then the mailbox and its set
   await page.route('**/api/mails?folder=*', (route) => route.fulfill({ json: [] }));
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Configura l’app Email');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Servizio di posta del NAS');
   await expect(page.getByTestId('section_sent')).toHaveCount(0);
   await page.getByPlaceholder('smtp.example.com').fill('smtp.example.com');
   await page.getByPlaceholder('nas@example.com').fill('nas@example.com');
