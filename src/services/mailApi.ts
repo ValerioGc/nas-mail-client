@@ -1,4 +1,5 @@
 import type { Folder, Mail, MailSettings, MailStatus, SettingsView } from '@/types/mail';
+import { reach } from '@/services/reach';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -45,7 +46,7 @@ function isStatus(value: unknown): value is MailStatus {
 
 /** Returns the parsed JSON body or throws the backend error message. */
 async function call(path: string, init?: RequestInit): Promise<unknown> {
-  const response = await fetch(path, init);
+  const response = await reach(path, init);
   const text = await response.text();
   let payload: unknown = null;
   if (text) {
