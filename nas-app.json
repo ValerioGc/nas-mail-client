@@ -3,7 +3,7 @@
   "app": {
     "id": "nas-mail-client",
     "name": "Mail client",
-    "version": "0.9.6",
+    "version": "0.9.7",
     "icon": "icon.svg",
     "category": "system",
     "system": false

@@ -2,6 +2,12 @@
 
 All notable changes to nas-mail-client are documented in this file.
 
+## [0.9.7]
+
+### Added
+
+- Add localized error messages for NAS connectivity and implement custom fetch function.
+
 ## [0.9.6]
 
 ### Changed
